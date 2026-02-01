@@ -1,0 +1,24 @@
+2026-02-01 16:22:56.899445+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.901610+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.902556+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.902595+0800  localhost imcl[82233]: (LaunchServices) [com.apple.launchservices:default] LSPrefs: could not find untranslocated node for <FSNode 0x8f6c696a0> { isDir = ?, path = <private> }, proceeding on the assumption it is not translocated: Error Domain=NSPOSIXErrorDomain Code=1
+2026-02-01 16:22:56.902877+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.903077+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.903106+0800  localhost imcl[82233]: (LaunchServices) [com.apple.launchservices:default] LSPrefs: could not find untranslocated node for <FSNode 0x8f6c696a0> { isDir = ?, path = <private> }, proceeding on the assumption it is not translocated: Error Domain=NSPOSIXErrorDomain Code=1
+2026-02-01 16:22:56.903160+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.903296+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.903309+0800  localhost imcl[82233]: (LaunchServices) [com.apple.launchservices:default] LSPrefs: could not find untranslocated node for <FSNode 0x8f6c696a0> { isDir = ?, path = <private> }, proceeding on the assumption it is not translocated: Error Domain=NSPOSIXErrorDomain Code=1
+2026-02-01 16:22:56.903693+0800  localhost imcl[82233]: (BoardServices) [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-02-01 16:22:56.955968+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.956249+0800  localhost imcl[82233]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:22:56.956285+0800  localhost imcl[82233]: (LaunchServices) [com.apple.launchservices:default] LSPrefs: could not find untranslocated node for <FSNode 0x8f6c696a0> { isDir = ?, path = <private> }, proceeding on the assumption it is not translocated: Error Domain=NSPOSIXErrorDomain Code=1
+2026-02-01 16:22:56.987858+0800  localhost imcl[82233]: (LaunchServices) [com.apple.launchservices:default] LaunchServices: _LSOpenExtractBackgroundLaunchReasonFromAppleEvent() => false - <private>, err=Error Domain=NSOSStatusErrorDomain Code=-1701 UserInfo={_LSLine=1374, _LSFunction=<private>, _LSFile=<private>, _LSErrorMessage=<private>}
+2026-02-01 16:22:57.058681+0800  localhost imcl[82233]: (BoardServices) [com.apple.BoardServices:XPCErrors] [C:2] Alloc <private>
+2026-02-01 16:22:57.140393+0800  localhost imcl[82233]: (BoardServices) [com.apple.BoardServices:XPCErrors] [C:3] Alloc com.apple.backboard.hid-services.xpc
+2026-02-01 16:22:57.151323+0800  localhost imcl[82233]: (AppKit) [com.apple.AppKit:StateRestoration] -[NSApplication(NSPersistentUIRestorationSupport) _restoreWindowWithRestoration:completionHandler:]_block_invoke restoration=<NSPersistentUIWindowRestoration: 0x8f741e580> window=0x8f7829180 savedIdentifier=SceneWindow error=(null)
+2026-02-01 16:22:57.152262+0800  localhost imcl[82233]: (LaunchServices) [com.apple.launchservices:default] LaunchServices: _LSOpenExtractBackgroundLaunchReasonFromAppleEvent() => false - <private>, err=Error Domain=NSOSStatusErrorDomain Code=-1701 UserInfo={_LSLine=1374, _LSFunction=<private>, _LSFile=<private>, _LSErrorMessage=<private>}
+2026-02-01 16:22:57.163456+0800  localhost imcl[82233]: (BaseBoard) [com.apple.BaseBoard:BSAction] Reply (error: response-not-possible) <UIDestroySceneAction: 0x02c90020>
+2026-02-01 16:23:03.954424+0800  localhost imcl[82233]: (BoardServices) [com.apple.BoardServices:XPCErrors] [C:4] Alloc com.apple.backboard.hid-services.xpc
+2026-02-01 16:23:03.995523+0800  localhost imcl[82233]: (TextInputUIMacHelper) [com.apple.TextInputUI:CursorUI] ViewBridge to RemoteViewService Terminated: Error Domain=com.apple.ViewBridge Code=18 UserInfo={com.apple.ViewBridge.error.hint=this process disconnected remote view controller -- benign unless unexpected, com.apple.ViewBridge.error.description=NSViewBridgeErrorCanceled}
+2026-02-01 16:23:08.006700+0800  localhost imcl[82233]: (LaunchServices) [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-02-01 16:23:08.768162+0800  localhost imcl[82233]: (libswiftCore.dylib) Swift/arm64e-apple-ios.swiftinterface:44169: Fatal error: Double value cannot be converted to Int because it is either infinite or NaN

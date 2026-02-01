@@ -1,0 +1,169 @@
+{
+  "" : {
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imcl-primary.dia",
+    "emit-module-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imcl-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imcl-primary-emit-module.dia",
+    "pch" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imcl-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imcl-primary.swiftdeps"
+  },
+  "/Users/xietianling/imcl/BytecodeInterpreter.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/BytecodeInterpreter.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/BytecodeInterpreter.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/BytecodeInterpreter.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/BytecodeInterpreter.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/BytecodeInterpreter.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/BytecodeInterpreter.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/BytecodeInterpreter.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/BytecodeInterpreter~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/ClassLoader.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ClassLoader.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ClassLoader.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ClassLoader.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ClassLoader.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ClassLoader.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ClassLoader.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ClassLoader.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ClassLoader~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/ConsoleView.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ConsoleView.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ConsoleView.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ConsoleView.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ConsoleView.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ConsoleView.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ConsoleView.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ConsoleView.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/ConsoleView~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/FileManagerViewModel.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/FileManagerViewModel.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/FileManagerViewModel.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/FileManagerViewModel.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/FileManagerViewModel.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/FileManagerViewModel.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/FileManagerViewModel.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/FileManagerViewModel.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/FileManagerViewModel~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/JARFile.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JARFile.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JARFile.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JARFile.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JARFile.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JARFile.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JARFile.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JARFile.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JARFile~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/JVMValues.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JVMValues.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JVMValues.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JVMValues.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JVMValues.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JVMValues.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JVMValues.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JVMValues.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JVMValues~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/JavaClass.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaClass.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaClass.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaClass.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaClass.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaClass.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaClass.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaClass.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaClass~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/JavaFXLibrary.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaFXLibrary.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaFXLibrary.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaFXLibrary.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaFXLibrary.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaFXLibrary.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaFXLibrary.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaFXLibrary.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/JavaFXLibrary~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/LauncherView.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/LauncherView.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/LauncherView.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/LauncherView.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/LauncherView.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/LauncherView.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/LauncherView.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/LauncherView.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/LauncherView~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/MinecraftLauncher.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/MinecraftLauncher.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/MinecraftLauncher.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/MinecraftLauncher.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/MinecraftLauncher.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/MinecraftLauncher.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/MinecraftLauncher.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/MinecraftLauncher.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/MinecraftLauncher~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/SimpleJVM.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/SimpleJVM.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/SimpleJVM.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/SimpleJVM.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/SimpleJVM.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/SimpleJVM.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/SimpleJVM.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/SimpleJVM.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/SimpleJVM~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/StandardLibraries.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/StandardLibraries.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/StandardLibraries.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/StandardLibraries.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/StandardLibraries.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/StandardLibraries.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/StandardLibraries.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/StandardLibraries.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/StandardLibraries~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/TypeAliases.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/TypeAliases.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/TypeAliases.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/TypeAliases.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/TypeAliases.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/TypeAliases.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/TypeAliases.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/TypeAliases.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/TypeAliases~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/Views.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/Views.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/Views.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/Views.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/Views.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/Views.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/Views.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/Views.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/Views~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  },
+  "/Users/xietianling/imcl/imclApp.swift" : {
+    "const-values" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imclApp.swiftconstvalues",
+    "dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imclApp.d",
+    "diagnostics" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imclApp.dia",
+    "index-unit-output-path" : "/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imclApp.o",
+    "llvm-bc" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imclApp.bc",
+    "object" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imclApp.o",
+    "swift-dependencies" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imclApp.swiftdeps",
+    "swiftmodule" : "/Users/xietianling/imcl/build/Build/Intermediates.noindex/imcl.build/Debug-iphoneos/imcl.build/Objects-normal/arm64/imclApp~partial.swiftmodule"
+  }
+}

@@ -1,0 +1,12 @@
+2026-02-01 16:24:46.131204+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.143967+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.144920+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.145274+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.145496+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.145569+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.145769+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.195338+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.195596+0800  localhost imcl[83172]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:24:46.363732+0800  localhost imcl[83172]: (AppKit) [com.apple.AppKit:StateRestoration] -[NSApplication(NSPersistentUIRestorationSupport) _restoreWindowWithRestoration:completionHandler:]_block_invoke restoration=<NSPersistentUIWindowRestoration: 0x7ff422580> window=0x7ff810f00 savedIdentifier=SceneWindow error=(null)
+2026-02-01 16:24:46.380407+0800  localhost imcl[83172]: (BaseBoard) [com.apple.BaseBoard:BSAction] Reply (error: response-not-possible) <UIDestroySceneAction: 0x02c90021>
+2026-02-01 16:24:57.194653+0800  localhost imcl[83172]: (LaunchServices) [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.

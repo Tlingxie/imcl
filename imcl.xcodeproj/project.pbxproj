@@ -1,0 +1,415 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1000001 /* imclApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* imclApp.swift */; };
+		A1000002 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002 /* Views.swift */; };
+		A1000003 /* SimpleJVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000003 /* SimpleJVM.swift */; };
+		A1000004 /* BytecodeInterpreter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000004 /* BytecodeInterpreter.swift */; };
+		A1000005 /* ClassLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000005 /* ClassLoader.swift */; };
+		A1000006 /* JARFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000006 /* JARFile.swift */; };
+		A1000007 /* JavaClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000007 /* JavaClass.swift */; };
+		A1000008 /* JVMValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000008 /* JVMValues.swift */; };
+		A1000009 /* StandardLibraries.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000009 /* StandardLibraries.swift */; };
+		A100000A /* TypeAliases.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000A /* TypeAliases.swift */; };
+		A100000B /* FileManagerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000B /* FileManagerViewModel.swift */; };
+		A100000C /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000C /* ConsoleView.swift */; };
+		A100000D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A200000D /* Assets.xcassets */; };
+		A100000E /* JavaFXLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000E /* JavaFXLibrary.swift */; };
+		A100000F /* MinecraftLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000F /* MinecraftLauncher.swift */; };
+		A1000010 /* LauncherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000010 /* LauncherView.swift */; };
+		A50C9F342F2F4CD000854029 /* LWJGLLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F322F2F4CD000854029 /* LWJGLLibrary.swift */; };
+		A50C9F352F2F4CD000854029 /* MetalRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F332F2F4CD000854029 /* MetalRenderer.swift */; };
+		A50C9F362F2F4CD000854029 /* AudioBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F312F2F4CD000854029 /* AudioBridge.swift */; };
+		A50C9F372F2F4CD000854029 /* app_logs.txt in Resources */ = {isa = PBXBuildFile; fileRef = A50C9F302F2F4CD000854029 /* app_logs.txt */; };
+		A50C9F392F2F4EC500854029 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F382F2F4EC500854029 /* GameView.swift */; };
+		A50C9F3B2F2F4FFC00854029 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F3A2F2F4FFC00854029 /* Shaders.metal */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A2000001 /* imclApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = imclApp.swift; sourceTree = "<group>"; };
+		A2000002 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		A2000003 /* SimpleJVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleJVM.swift; sourceTree = "<group>"; };
+		A2000004 /* BytecodeInterpreter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BytecodeInterpreter.swift; sourceTree = "<group>"; };
+		A2000005 /* ClassLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassLoader.swift; sourceTree = "<group>"; };
+		A2000006 /* JARFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JARFile.swift; sourceTree = "<group>"; };
+		A2000007 /* JavaClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JavaClass.swift; sourceTree = "<group>"; };
+		A2000008 /* JVMValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JVMValues.swift; sourceTree = "<group>"; };
+		A2000009 /* StandardLibraries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandardLibraries.swift; sourceTree = "<group>"; };
+		A200000A /* TypeAliases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypeAliases.swift; sourceTree = "<group>"; };
+		A200000B /* FileManagerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileManagerViewModel.swift; sourceTree = "<group>"; };
+		A200000C /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
+		A200000D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A200000E /* JavaFXLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JavaFXLibrary.swift; sourceTree = "<group>"; };
+		A200000F /* MinecraftLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinecraftLauncher.swift; sourceTree = "<group>"; };
+		A2000010 /* LauncherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherView.swift; sourceTree = "<group>"; };
+		A3000001 /* imcl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = imcl.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A50C9F302F2F4CD000854029 /* app_logs.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = app_logs.txt; sourceTree = "<group>"; };
+		A50C9F312F2F4CD000854029 /* AudioBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioBridge.swift; sourceTree = "<group>"; };
+		A50C9F322F2F4CD000854029 /* LWJGLLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LWJGLLibrary.swift; sourceTree = "<group>"; };
+		A50C9F332F2F4CD000854029 /* MetalRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalRenderer.swift; sourceTree = "<group>"; };
+		A50C9F382F2F4EC500854029 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		A50C9F3A2F2F4FFC00854029 /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Shaders.metal; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A4000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A5000001 = {
+			isa = PBXGroup;
+			children = (
+				A5000002 /* . */,
+				A5000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A5000002 /* . */ = {
+			isa = PBXGroup;
+			children = (
+				A2000001 /* imclApp.swift */,
+				A2000002 /* Views.swift */,
+				A200000C /* ConsoleView.swift */,
+				A200000B /* FileManagerViewModel.swift */,
+				A2000003 /* SimpleJVM.swift */,
+				A50C9F302F2F4CD000854029 /* app_logs.txt */,
+				A50C9F312F2F4CD000854029 /* AudioBridge.swift */,
+				A50C9F322F2F4CD000854029 /* LWJGLLibrary.swift */,
+				A50C9F332F2F4CD000854029 /* MetalRenderer.swift */,
+				A50C9F382F2F4EC500854029 /* GameView.swift */,
+				A50C9F3A2F2F4FFC00854029 /* Shaders.metal */,
+				A2000004 /* BytecodeInterpreter.swift */,
+				A2000005 /* ClassLoader.swift */,
+				A2000006 /* JARFile.swift */,
+				A2000007 /* JavaClass.swift */,
+				A2000008 /* JVMValues.swift */,
+				A2000009 /* StandardLibraries.swift */,
+				A200000A /* TypeAliases.swift */,
+				A200000E /* JavaFXLibrary.swift */,
+				A200000F /* MinecraftLauncher.swift */,
+				A2000010 /* LauncherView.swift */,
+				A200000D /* Assets.xcassets */,
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		A5000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A3000001 /* imcl.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A6000001 /* imcl */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A7000003 /* Build configuration list for PBXNativeTarget "imcl" */;
+			buildPhases = (
+				A6000002 /* Sources */,
+				A4000001 /* Frameworks */,
+				A6000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = imcl;
+			productName = imcl;
+			productReference = A3000001 /* imcl.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A8000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A6000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A7000001 /* Build configuration list for PBXProject "imcl" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A5000001;
+			productRefGroup = A5000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A6000001 /* imcl */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A6000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000D /* Assets.xcassets in Resources */,
+				A50C9F372F2F4CD000854029 /* app_logs.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A6000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000001 /* imclApp.swift in Sources */,
+				A1000002 /* Views.swift in Sources */,
+				A1000003 /* SimpleJVM.swift in Sources */,
+				A1000004 /* BytecodeInterpreter.swift in Sources */,
+				A50C9F3B2F2F4FFC00854029 /* Shaders.metal in Sources */,
+				A1000005 /* ClassLoader.swift in Sources */,
+				A50C9F342F2F4CD000854029 /* LWJGLLibrary.swift in Sources */,
+				A50C9F352F2F4CD000854029 /* MetalRenderer.swift in Sources */,
+				A50C9F362F2F4CD000854029 /* AudioBridge.swift in Sources */,
+				A1000006 /* JARFile.swift in Sources */,
+				A1000007 /* JavaClass.swift in Sources */,
+				A1000008 /* JVMValues.swift in Sources */,
+				A1000009 /* StandardLibraries.swift in Sources */,
+				A100000A /* TypeAliases.swift in Sources */,
+				A50C9F392F2F4EC500854029 /* GameView.swift in Sources */,
+				A100000B /* FileManagerViewModel.swift in Sources */,
+				A100000C /* ConsoleView.swift in Sources */,
+				A100000E /* JavaFXLibrary.swift in Sources */,
+				A100000F /* MinecraftLauncher.swift in Sources */,
+				A1000010 /* LauncherView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A7000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A7000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A7000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LQ47244J2J;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = iMCL;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportsDocumentBrowser = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.imcl.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A7000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LQ47244J2J;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = iMCL;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportsDocumentBrowser = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.imcl.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A7000001 /* Build configuration list for PBXProject "imcl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A7000002 /* Debug */,
+				A7000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A7000003 /* Build configuration list for PBXNativeTarget "imcl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A7000005 /* Debug */,
+				A7000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A8000001 /* Project object */;
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>IDEDocumentDebugBreaksIgnoreWhitespace</key>
+    <true/>
+    <key>IDEDidComputeMac32BitWarning</key>
+    <true/>
+    <key>IDEPackageSupportUsage</key>
+    <false/>
+    <key>IDEPackageSupportUsedInQuota</key>
+    <false/>
+    <key>NSAppTransportSecurity</key>
+    <true/>
+    <key>BuildSystemType</key>
+    <string>original</string>
+</dict>
+</plist>

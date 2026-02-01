@@ -1,0 +1,50 @@
+Timestamp                       (process)[PID]    
+2026-02-01 16:31:05.842803+0800  localhost imcl[86597]: (libsystem_secinit.dylib) Created Activity ID: 0x9b6240, Description: AppSandbox
+2026-02-01 16:31:05.852713+0800  localhost imcl[86597]: (libsystem_info.dylib) Created Activity ID: 0x9b6241, Description: Retrieve User by ID
+2026-02-01 16:31:05.853257+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x1043bcb20] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-02-01 16:31:05.853312+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x1043be860] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.agent
+2026-02-01 16:31:05.854837+0800  localhost imcl[86597]: (LaunchServices) [com.apple.launchservices:cas] CLIENT: Failure to determine if this machine is in the process of shutting down, err=1/Operation not permitted
+2026-02-01 16:31:05.854859+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965094000] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.launchservicesd
+2026-02-01 16:31:05.855166+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965094140] activating connection: mach=true listener=false peer=false name=com.apple.pasteboard.1
+2026-02-01 16:31:05.855362+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965094280] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@Uv3
+2026-02-01 16:31:05.858117+0800  localhost imcl[86597]: (AppKit) [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) No windows open yet
+2026-02-01 16:31:05.858255+0800  localhost imcl[86597]: (TCC) Created Activity ID: 0x9b6242, Description: TCCAccessRequest() IPC
+2026-02-01 16:31:05.858305+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x9650943c0] activating connection: mach=true listener=false peer=false name=com.apple.tccd.system
+2026-02-01 16:31:05.861780+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x9650943c0] invalidated after the last release of the connection object
+2026-02-01 16:31:05.862049+0800  localhost imcl[86597]: (SkyLight) [com.apple.SkyLight:default] server port 0x0000380f, session port 0x0000380f
+2026-02-01 16:31:05.869824+0800  localhost imcl[86597]: (SkyLight) [com.apple.SkyLight:default] New connection 0x168657 main
+2026-02-01 16:31:05.871305+0800  localhost imcl[86597]: (LaunchServices) [com.apple.processmanager:front-35286506] CHECKIN: pid=86597
+2026-02-01 16:31:05.873982+0800  localhost imcl[86597]: (LaunchServices) [com.apple.processmanager:front-35286506] CHECKEDIN: pid=86597 asn=0x0-0x151050f foreground=1
+2026-02-01 16:31:05.874366+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965094500] activating connection: mach=true listener=false peer=false name=com.apple.lsd.modifydb
+2026-02-01 16:31:05.874622+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965094640] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-02-01 16:31:05.874631+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965094640] Connection returned listener port: 0x4403
+2026-02-01 16:31:05.874682+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965138000] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x965094640.peer[378].0x965138000
+2026-02-01 16:31:05.875296+0800  localhost imcl[86597]: (HIServices) [com.apple.processmanager:front-35286506] FRONTLOGGING: version 1
+2026-02-01 16:31:05.875304+0800  localhost imcl[86597]: (HIServices) [com.apple.processmanager:front-35286506] Registered, pid=86597 ASN=0x0,0x151050f
+2026-02-01 16:31:05.875387+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x9650948c0] activating connection: mach=true listener=false peer=false name=com.apple.analyticsd
+2026-02-01 16:31:05.875530+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965094a00] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-02-01 16:31:05.876010+0800  localhost imcl[86597]: (CoreAnalytics) [com.apple.CoreAnalytics:client] Received configuration update from daemon (initial)
+2026-02-01 16:31:05.876059+0800  localhost imcl[86597]: (libxpc.dylib) [com.apple.xpc:connection] [0x965094640] Connection returned listener port: 0x4403
+2026-02-01 16:31:05.876232+0800  localhost imcl[86597]: (HIServices) [com.apple.processmanager:front-35286506] BringForward: pid=86597 asn=0x0-0x151050f bringForward=1 foreground=1 uiElement=0 launchedByLS=1 modifiersCount=1 allDisabled=0
+2026-02-01 16:31:05.876242+0800  localhost imcl[86597]: (HIServices) [com.apple.processmanager:front-35286506] BringFrontModifier: pid=86597 asn=0x0-0x151050f Modifier 0 hideAfter=0 hideOthers=0 dontMakeFrontmost=0 mouseDown=0/0 seed=0/0
+2026-02-01 16:31:05.876246+0800  localhost imcl[86597]: (HIServices) [com.apple.processmanager:front-35286506] BringForward: pid=86597 asn=0x0-0x151050f
+2026-02-01 16:31:05.876248+0800  localhost imcl[86597]: (HIServices) [com.apple.processmanager:front-35286506] SetFrontProcess: asn=0x0-0x151050f options=0
+2026-02-01 16:31:05.876560+0800  localhost imcl[86597]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:31:05.887119+0800  localhost imcl[86597]: (AppKit) [com.apple.AppKit:Appearance] Current system appearance, (HLTB: 2), (SLS: 1)
+2026-02-01 16:31:05.888099+0800  localhost imcl[86597]: (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-02-01 16:31:05.888669+0800  localhost imcl[86597]: (AppKit) [com.apple.AppKit:Appearance] Current system appearance, (HLTB: 2), (SLS: 1)
+2026-02-01 16:31:05.888975+0800  localhost imcl[86597]: (AppKit) [com.apple.AppKit:Appearance] Post-registration system appearance: (HLTB: 2)
+2026-02-01 16:31:05.889370+0800  localhost imcl[86597]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:31:05.890669+0800  localhost imcl[86597]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:31:05.890721+0800  localhost imcl[86597]: (LaunchServices) [com.apple.launchservices:default] LSPrefs: could not find untranslocated node for <FSNode 0x964c696a0> { isDir = ?, path = <private> }, proceeding on the assumption it is not translocated: Error Domain=NSPOSIXErrorDomain Code=1
+2026-02-01 16:31:05.891018+0800  localhost imcl[86597]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:31:05.891222+0800  localhost imcl[86597]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:31:05.891256+0800  localhost imcl[86597]: (LaunchServices) [com.apple.launchservices:default] LSPrefs: could not find untranslocated node for <FSNode 0x964c696a0> { isDir = ?, path = <private> }, proceeding on the assumption it is not translocated: Error Domain=NSPOSIXErrorDomain Code=1
+2026-02-01 16:31:05.891311+0800  localhost imcl[86597]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:31:05.891448+0800  localhost imcl[86597]: (Security) [com.apple.securityd:security_exception] UNIX error exception: 1
+2026-02-01 16:31:05.891467+0800  localhost imcl[86597]: (LaunchServices) [com.apple.launchservices:default] LSPrefs: could not find untranslocated node for <FSNode 0x964c696a0> { isDir = ?, path = <private> }, proceeding on the assumption it is not translocated: Error Domain=NSPOSIXErrorDomain Code=1
+2026-02-01 16:31:05.891591+0800  localhost imcl[86597]: (RunningBoardServices) [com.apple.runningboard:connection] Initializing connection
+2026-02-01 16:31:05.891620+0800  localhost imcl[86597]: (RunningBoardServices) [com.apple.runningboard:process] Removing all cached process handles
+2026-02-01 16:31:05.891636+0800  localhost imcl[86597]: (RunningBoardServices) [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-02-01 16:31:05.891651+0800  localhost imcl[86597]: (RunningBoardServices) [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-02-01 16:31:05.891651+0800  localhost imcl[86597]: (BoardServices) [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service

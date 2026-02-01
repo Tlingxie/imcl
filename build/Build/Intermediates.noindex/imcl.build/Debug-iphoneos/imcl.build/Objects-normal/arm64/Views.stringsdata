@@ -1,0 +1,80 @@
+{
+  "source": "/Users/xietianling/imcl/Views.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "iOS Minecraft Launcher - Swift JVM",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 77
+        }
+      },
+      {
+        "comment": "",
+        "key": "iMCL",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "JAR File",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 88
+        }
+      },
+      {
+        "comment": "",
+        "key": "No JAR file selected",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 103
+        }
+      },
+      {
+        "comment": "",
+        "key": "Select",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 109
+        }
+      },
+      {
+        "comment": "",
+        "key": "Run",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 124
+        }
+      },
+      {
+        "comment": "",
+        "key": "Reset",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld lines",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 152
+        }
+      },
+      {
+        "comment": "",
+        "key": "Console",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 149
+        }
+      }
+    ]
+  },
+  "version": 1
+}
