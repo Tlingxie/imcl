@@ -264,6 +264,71 @@ class SimpleJVM: ObservableObject {
         initializeJVM()
     }
     
+    // MARK: - Native Method Interface
+    
+    func invokeNative(method: JavaMethod, args: [JavaValue]) async -> JavaValue? {
+        let className = method.javaClass?.name ?? ""
+        let methodName = method.name
+        let signature = "\(className).\(methodName)"
+        
+        switch signature {
+        case "java/lang/Thread.yield":
+             // Yield execution to allow UI updates
+             await Task.yield()
+             return nil // void
+             
+        case "java/lang/Thread.sleep":
+             // sleep(long millis)
+             if let millis = args.first?.asLong {
+                 try? await Task.sleep(nanoseconds: UInt64(millis) * 1_000_000)
+             }
+             return nil
+             
+        case "java/lang/System.currentTimeMillis":
+            let millis = Int64(Date().timeIntervalSince1970 * 1000)
+            return .long(millis)
+            
+        case "java/lang/System.nanoTime":
+            let nanos = Int64(DispatchTime.now().uptimeNanoseconds)
+            return .long(nanos)
+             
+        // LWJGL / Graphics
+        case "org/lwjgl/glfw/GLFW.glfwSwapBuffers":
+            // Critical: Yield here to prevent infinite loop from locking UI
+            // Also triggers a "frame" in our mental model
+            await Task.yield()
+            // Could also limit FPS here if needed
+            try? await Task.sleep(nanoseconds: 1_000_000) // 1ms sleep to be nice
+            return nil
+            
+        case "org/lwjgl/glfw/GLFW.glfwPollEvents":
+            // No-op but yield occasionally?
+            await Task.yield()
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glTexImage2D":
+             // Handle texture upload
+             // (IIIIIIIILjava/nio/ByteBuffer;)V
+             // Args: target, level, internalformat, width, height, border, format, type, pixels
+             if args.count >= 9, 
+                let width = args[3].int, 
+                let height = args[4].int {
+                 
+                 // Extract ByteBuffer reference
+                 if let ref = args[8].asObjectRef,
+                    let heapObject = heap?.getObject(ref) {
+                     // In a real implementation, we would extract 'position', 'limit', and the backing array
+                     log("[Native] glTexImage2D called: \(width)x\(height) (Ref: \(ref))")
+                 }
+             }
+             return nil
+             
+        default:
+            // log("[Native] Unimplemented native method: \(signature)")
+            return nil
+        }
+    }
+    
     private var logThrottleCounter = 0
     private let maxLogEntries = 500
     

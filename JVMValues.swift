@@ -27,6 +27,24 @@ enum JavaValue: Equatable {
         case .double(let v): return Int(v)
         default: return nil
         }
+
+    }
+    
+    var asLong: Int64? {
+        switch self {
+        case .long(let v): return v
+        case .int(let v): return Int64(v)
+        case .float(let v): return Int64(v)
+        case .double(let v): return Int64(v)
+        default: return nil
+        }
+    }
+    
+    var asObjectRef: ObjectRef? {
+        switch self {
+        case .reference(let ref): return ref
+        default: return nil
+        }
     }
     
     func add(_ other: JavaValue) -> JavaValue {

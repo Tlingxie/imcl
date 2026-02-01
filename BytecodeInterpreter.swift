@@ -45,15 +45,17 @@ class BytecodeInterpreter {
         var currentFrame = frame
         callStack.append(currentFrame)
         
-        var instructionCount = 0
-        let maxInstructions = 10000  // Increased limit for actual execution
+
         
-        while pc < currentFrame.method.code.count && instructionCount < maxInstructions {
+        var instructionCount = 0
+        // No hard limit for main execution
+        
+        while pc < currentFrame.method.code.count {
             let opcode = currentFrame.method.code[pc]
             let opcodeName = Self.opcodeNames[opcode] ?? String(format: "0x%02X", opcode)
             
-            // Only log first 10 instructions then every 1000
-            if instructionCount < 10 || instructionCount % 1000 == 0 {
+            // Only log first 10 instructions then every 10000 to reduce noise
+            if instructionCount < 10 || instructionCount % 10000 == 0 {
                 jvm?.log("  [\(pc)] \(opcodeName) (stack: \(currentFrame.operandStack.count), step: \(instructionCount))")
             }
             
@@ -76,10 +78,7 @@ class BytecodeInterpreter {
                 pc += 1
             }
         }
-        
-        if instructionCount >= maxInstructions {
-            jvm?.log("Execution limit reached (\(maxInstructions) instructions)")
-        }
+
         
         callStack.removeLast()
         return .int(0)
@@ -1259,8 +1258,20 @@ class BytecodeInterpreter {
                     }
                 }
                 
-                // Execute method if has code
-                if !method.code.isEmpty {
+                // Check if Native
+                if (method.access & AccessFlags.NATIVE) != 0 {
+                    if let returnValue = await jvm.invokeNative(method: method, args: args) {
+                        if !isVoid {
+                            frame.push(returnValue)
+                        }
+                    } else if !isVoid {
+                        // Native method returned nil but expected value - push default?
+                        // For now push 0/null
+                        frame.push(.int(0))
+                    }
+                    // Continue to next instruction
+                } else if !method.code.isEmpty {
+                    // Execute method if has code
                     let newFrame = Frame(method: method, locals: [], maxLocals: Int(method.maxLocals), maxStack: Int(method.maxStack))
                     for (i, arg) in args.enumerated() {
                         newFrame.setLocal(i, arg)  // Static methods don't have receiver at 0

@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+*.mode1v3
+*.mode2v3
+*.pbxuser
+!default.pbxuser
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Minecraft Runtime & Assets
+minecraft/
+assets/
+versions/
+libraries/
+*.jar
+*.class
+*.json
+
+# Logs & Temporary Files
+*.log
+*.txt
+crash_log.md
+run_logs.txt
+app_logs.txt
+jvm_logs.txt
+minecraft_launch.log
+
+# VSCode
+.vscode/
+
+# Other
+*.swp
+*~

@@ -76,21 +76,21 @@ class LWJGLLibrary {
         // void glfwSwapBuffers(long window)
         cls.addMethod(JavaMethod(
             name: "glfwSwapBuffers", descriptor: "(J)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
+            access: AccessFlags.PUBLIC | AccessFlags.STATIC | AccessFlags.NATIVE,
             code: [0xb1], isStatic: true, javaClass: cls
         ))
         
         // void glfwPollEvents()
         cls.addMethod(JavaMethod(
             name: "glfwPollEvents", descriptor: "()V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
+            access: AccessFlags.PUBLIC | AccessFlags.STATIC | AccessFlags.NATIVE,
             code: [0xb1], isStatic: true, javaClass: cls
         ))
         
         // boolean glfwWindowShouldClose(long window)
         cls.addMethod(JavaMethod(
             name: "glfwWindowShouldClose", descriptor: "(J)Z",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
+            access: AccessFlags.PUBLIC | AccessFlags.STATIC, // Kept as bytecode stub returning false
             code: [0x03, 0xac], // iconst_0 (false), ireturn
             isStatic: true, javaClass: cls
         ))
@@ -123,6 +123,18 @@ class LWJGLLibrary {
         let iface = JavaClass(name: "org/lwjgl/glfw/GLFWKeyCallbackI")
         cl.registerClass(iface)
     }
+    
+    // ... (rest of file)
+
+    // MARK: - Update inside registerGL11 for glTexImage2D
+    
+    /* 
+       Note: Need to apply this change to registerGL11 method separately or via multi-chunk if needed.
+       Since I'm only allowed one chunk per call unless multi is used (which I don't see in my tools list explicitly as a single unified edit but I can do another call).
+       Wait, I can only edit contiguous blocks. 
+       glfwSwapBuffers and glfwPollEvents are close. glTexImage2D is far away.
+       I will edit registerGLFW now and then glTexImage2D in next call.
+    */
     
     private func registerGLFWWindowCloseCallback(_ cl: BootstrapClassLoader) {
         let iface = JavaClass(name: "org/lwjgl/glfw/GLFWWindowCloseCallbackI")
@@ -212,7 +224,7 @@ class LWJGLLibrary {
         // We'll need a custom native handler for this one eventually to actually read the pixels
         cls.addMethod(JavaMethod(
             name: "glTexImage2D", descriptor: "(IIIIIIIILjava/nio/ByteBuffer;)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
+            access: AccessFlags.PUBLIC | AccessFlags.STATIC | AccessFlags.NATIVE,
             code: [0xb1], // no-op for now, requires native hook
             isStatic: true, javaClass: cls
         ))
