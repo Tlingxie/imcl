@@ -413,6 +413,50 @@ class SimpleJVM: ObservableObject {
         return nil
     }
     
+    func resolveField(classIndex: Int, nameTypeIndex: Int, fromClass: JavaClass) -> (JavaClass, String, String)? {
+        // Get class name
+        guard classIndex < fromClass.constants.count,
+              case .classRef(let nameIndex) = fromClass.constants[classIndex],
+              Int(nameIndex) < fromClass.constants.count,
+              case .utf8(let className) = fromClass.constants[Int(nameIndex)] else {
+            return nil
+        }
+        
+        // Get name and type
+        guard nameTypeIndex < fromClass.constants.count,
+              case .nameAndType(let mNameIdx, let descIdx) = fromClass.constants[nameTypeIndex],
+              Int(mNameIdx) < fromClass.constants.count,
+              case .utf8(let fieldName) = fromClass.constants[Int(mNameIdx)],
+              Int(descIdx) < fromClass.constants.count,
+              case .utf8(let descriptor) = fromClass.constants[Int(descIdx)] else {
+            return nil
+        }
+        
+        // Load target class
+        guard let targetClass = loadClass(className) else {
+            return nil
+        }
+        
+        return (targetClass, fieldName, descriptor)
+    }
+    
+    func getStaticField(className: String, fieldName: String) -> JavaValue? {
+        // Check Runtime storage first
+        if let val = runtime?.getStaticField(className: className, fieldName: fieldName) {
+            return val
+        }
+        // Fallback to local storage (legacy)
+        let key = "\(className).\(fieldName)"
+        return staticFields[key]
+    }
+    
+    func setStaticField(className: String, fieldName: String, value: JavaValue) {
+        runtime?.setStaticField(className: className, fieldName: fieldName, value: value)
+        // Also update local legacy for safety
+        let key = "\(className).\(fieldName)"
+        staticFields[key] = value
+    }
+    
     /// Get the bootstrap class loader
     func getClassLoader() -> BootstrapClassLoader? {
         return bootstrapClassLoader
