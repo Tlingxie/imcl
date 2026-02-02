@@ -163,72 +163,59 @@ class LWJGLLibrary {
     private func registerGL11(_ cl: BootstrapClassLoader) {
         let cls = JavaClass(name: "org/lwjgl/opengl/GL11")
         
-        // void glClear(int mask)
-        cls.addMethod(JavaMethod(
-            name: "glClear", descriptor: "(I)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
-            code: [0xb1], isStatic: true, javaClass: cls
-        ))
+        // Mark rendering-critical methods as NATIVE so they go to invokeNative
+        let NATIVE_STATIC = AccessFlags.PUBLIC | AccessFlags.STATIC | AccessFlags.NATIVE
+        let STATIC = AccessFlags.PUBLIC | AccessFlags.STATIC
         
-        // void glClearColor(float red, float green, float blue, float alpha)
-        cls.addMethod(JavaMethod(
-            name: "glClearColor", descriptor: "(FFFF)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
-            code: [0xb1], isStatic: true, javaClass: cls
-        ))
+        // Clear operations
+        cls.addMethod(JavaMethod(name: "glClear", descriptor: "(I)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glClearColor", descriptor: "(FFFF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
         
-        // void glEnable(int target)
-        cls.addMethod(JavaMethod(
-            name: "glEnable", descriptor: "(I)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
-            code: [0xb1], isStatic: true, javaClass: cls
-        ))
+        // Enable/Disable (no-op for now)
+        cls.addMethod(JavaMethod(name: "glEnable", descriptor: "(I)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glDisable", descriptor: "(I)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
         
-        // void glDisable(int target)
-        cls.addMethod(JavaMethod(
-            name: "glDisable", descriptor: "(I)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
-            code: [0xb1], isStatic: true, javaClass: cls
-        ))
+        // Viewport
+        cls.addMethod(JavaMethod(name: "glViewport", descriptor: "(IIII)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
         
-        // void glViewport(int x, int y, int width, int height)
-        cls.addMethod(JavaMethod(
-            name: "glViewport", descriptor: "(IIII)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
-            code: [0xb1], isStatic: true, javaClass: cls
-        ))
+        // Error handling
+        cls.addMethod(JavaMethod(name: "glGetError", descriptor: "()I", access: STATIC, code: [0x03, 0xac], isStatic: true, javaClass: cls))
         
-        // int glGetError()
-        cls.addMethod(JavaMethod(
-            name: "glGetError", descriptor: "()I",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
-            code: [0x03, 0xac], // iconst_0, ireturn
-            isStatic: true, javaClass: cls
-        ))
+        // Texture operations
+        cls.addMethod(JavaMethod(name: "glGenTextures", descriptor: "([I)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glBindTexture", descriptor: "(II)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glTexImage2D", descriptor: "(IIIIIIIILjava/nio/ByteBuffer;)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glTexParameteri", descriptor: "(III)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
         
-        // void glGenTextures(int[] textures)
-        cls.addMethod(JavaMethod(
-            name: "glGenTextures", descriptor: "([I)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
-            code: [0xb1], isStatic: true, javaClass: cls
-        ))
+        // Color operations
+        cls.addMethod(JavaMethod(name: "glColor3f", descriptor: "(FFF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glColor4f", descriptor: "(FFFF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
         
-        // void glBindTexture(int target, int texture)
-        cls.addMethod(JavaMethod(
-            name: "glBindTexture", descriptor: "(II)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC,
-            code: [0xb1], isStatic: true, javaClass: cls
-        ))
+        // Immediate mode rendering
+        cls.addMethod(JavaMethod(name: "glBegin", descriptor: "(I)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glEnd", descriptor: "()V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glVertex2f", descriptor: "(FF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glVertex3f", descriptor: "(FFF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glTexCoord2f", descriptor: "(FF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glNormal3f", descriptor: "(FFF)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
         
-        // void glTexImage2D(int target, int level, int internalformat, int width, int height, int border, int format, int type, ByteBuffer pixels)
-        // We'll need a custom native handler for this one eventually to actually read the pixels
-        cls.addMethod(JavaMethod(
-            name: "glTexImage2D", descriptor: "(IIIIIIIILjava/nio/ByteBuffer;)V",
-            access: AccessFlags.PUBLIC | AccessFlags.STATIC | AccessFlags.NATIVE,
-            code: [0xb1], // no-op for now, requires native hook
-            isStatic: true, javaClass: cls
-        ))
-
+        // Matrix operations
+        cls.addMethod(JavaMethod(name: "glMatrixMode", descriptor: "(I)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glLoadIdentity", descriptor: "()V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glPushMatrix", descriptor: "()V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glPopMatrix", descriptor: "()V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glTranslatef", descriptor: "(FFF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glScalef", descriptor: "(FFF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glRotatef", descriptor: "(FFFF)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glOrtho", descriptor: "(DDDDDD)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glFrustum", descriptor: "(DDDDDD)V", access: NATIVE_STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        
+        // Blend operations
+        cls.addMethod(JavaMethod(name: "glBlendFunc", descriptor: "(II)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glAlphaFunc", descriptor: "(IF)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glDepthFunc", descriptor: "(I)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        cls.addMethod(JavaMethod(name: "glDepthMask", descriptor: "(Z)V", access: STATIC, code: [0xb1], isStatic: true, javaClass: cls))
+        
         cl.registerClass(cls)
     }
     

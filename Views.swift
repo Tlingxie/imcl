@@ -1,6 +1,12 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+#if os(iOS)
+import UIKit
+#else
+import AppKit
+#endif
+
 struct ContentView: View {
     @EnvironmentObject var jvm: SimpleJVM
     @State private var isImporting = false
@@ -24,8 +30,10 @@ struct ContentView: View {
                     .padding()
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Color.gray.opacity(0.1))
+            #if os(iOS)
             .navigationBarHidden(true)
+            #endif
         }
         .fileImporter(
             isPresented: $isImporting,
@@ -80,7 +88,7 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding()
-        .background(Color(.systemBackground))
+        .background(Color.white.opacity(0.9))
     }
     
     private var jarSelectionCard: some View {
@@ -139,7 +147,7 @@ struct ContentView: View {
             }
         }
         .padding()
-        .background(Color(.systemBackground))
+        .background(Color.white.opacity(0.9))
         .cornerRadius(12)
     }
     
@@ -178,7 +186,7 @@ struct ContentView: View {
             }
         }
         .padding()
-        .background(Color(.systemBackground))
+        .background(Color.white.opacity(0.9))
         .cornerRadius(12)
     }
     

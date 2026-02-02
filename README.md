@@ -27,7 +27,6 @@ A Swift-based Java Virtual Machine implementation for running JAR files on iOS.
 ## Building
 
 ```bash
-cd /Users/xietianling/imcl
 open imcl.xcodeproj
 # Build with Cmd+B or run on simulator with Cmd+R
 ```

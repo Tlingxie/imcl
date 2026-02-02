@@ -68,17 +68,18 @@ class BytecodeInterpreter {
                     jvm?.log("Method returned after \(instructionCount) instructions")
                     return returnValue
                 }
-                pc += 1
             } catch JVMError.stackOverflow {
                 jvm?.log("[JVM] Stack underflow at pc=\(pc), opcode=\(opcodeName)")
                 jvm?.log("       Stack had \(currentFrame.operandStack.count) items")
                 return .int(-1)
             } catch {
                 jvm?.log("[JVM] Error at pc=\(pc) (\(opcodeName)): \(error)")
-                pc += 1
             }
+            
+            // Advance PC for next instruction
+            pc += 1
         }
-
+        
         
         callStack.removeLast()
         return .int(0)
@@ -152,6 +153,10 @@ class BytecodeInterpreter {
             pc += 2
             
         case 0x12: // ldc
+            guard pc + 1 < code.count else {
+                frame.push(.nullValue)
+                break
+            }
             pc += 1
             let index = Int(code[pc])
             frame.push(loadConstant(index, from: frame))
@@ -727,6 +732,7 @@ class BytecodeInterpreter {
             frame.push(.long(a ^ b))
             
         case 0x84: // iinc
+            guard pc + 2 < code.count else { break }
             let index = Int(code[pc + 1])
             let const = Int(Int8(bitPattern: code[pc + 2]))
             if let current = frame.getLocal(index)?.int {
@@ -1087,8 +1093,35 @@ class BytecodeInterpreter {
         case 0xb2: // getstatic
             let index = Int(readUShort(code, at: pc + 1))
             pc += 2
-            // TODO: Implement proper field lookup
-            frame.push(.nullValue)
+            
+            guard let javaClass = frame.method.javaClass,
+                  index < javaClass.constants.count else {
+                frame.push(.nullValue)
+                break
+            }
+            
+            let constant = javaClass.constants[index]
+            
+            if case .fieldRef(let classIdx, let nameTypeIdx) = constant,
+               let jvm = jvm,
+               let (targetClass, fieldName, descriptor) = jvm.resolveField(classIndex: Int(classIdx), nameTypeIndex: Int(nameTypeIdx), fromClass: javaClass) {
+                   
+                if let value = jvm.getStaticField(className: targetClass.name, fieldName: fieldName) {
+                    frame.push(value)
+                } else {
+                    // Initialize if needed or push default
+                    // For now push null/0 based on descriptor
+                    switch descriptor.first {
+                    case "I", "Z", "B", "C", "S": frame.push(.int(0))
+                    case "J": frame.push(.long(0))
+                    case "F": frame.push(.float(0.0))
+                    case "D": frame.push(.double(0.0))
+                    default: frame.push(.nullValue)
+                    }
+                }
+            } else {
+                frame.push(.nullValue)
+            }
             
         case 0xb3: // putstatic
             let index = Int(readUShort(code, at: pc + 1))
@@ -1300,6 +1333,7 @@ class BytecodeInterpreter {
             }
             
         case 0xb9: // invokeinterface
+            guard pc + 4 < code.count else { break }
             let index = Int(readUShort(code, at: pc + 1))
             let count = Int(code[pc + 3])
             pc += 4
@@ -1322,6 +1356,7 @@ class BytecodeInterpreter {
             frame.push(.nullValue)
             
         case 0xbc: // newarray
+            guard pc + 1 < code.count else { break }
             pc += 1
             let atype = code[pc]
             let count = try frame.popInt()
@@ -1385,6 +1420,7 @@ class BytecodeInterpreter {
         // EXTENDED (0xc4 - 0xc9)
         // ============================================
         case 0xc4: // wide
+            guard pc + 1 < code.count else { break }
             pc += 1
             let wideopcode = code[pc]
             switch wideopcode {
@@ -1414,6 +1450,7 @@ class BytecodeInterpreter {
             }
             
         case 0xc5: // multianewarray
+            guard pc + 3 < code.count else { break }
             let index = Int(readUShort(code, at: pc + 1))
             let dimensions = Int(code[pc + 3])
             pc += 3

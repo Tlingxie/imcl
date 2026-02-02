@@ -35,7 +35,9 @@ struct LauncherView: View {
                         consoleTab
                             .tag(3)
                     }
+                    #if os(iOS)
                     .tabViewStyle(.page(indexDisplayMode: .never))
+                    #endif
                     
                     // Tab bar
                     customTabBar
@@ -44,6 +46,7 @@ struct LauncherView: View {
             .sheet(isPresented: $showAddAccount) {
                 addAccountSheet
             }
+            #if os(iOS)
             .fullScreenCover(isPresented: $launcher.isRunning) {
                 if let renderer = launcher.getRenderer() {
                     ZStack {
@@ -81,6 +84,7 @@ struct LauncherView: View {
                     }
                 }
             }
+            #endif
         }
     }
     
@@ -210,6 +214,77 @@ struct LauncherView: View {
             }
             .disabled(launcher.selectedVersion == nil || launcher.isLoading)
             .padding(.horizontal)
+            
+            // System Java button (macOS only)
+            #if os(macOS)
+            Button {
+                print("[DEBUG] System Java button clicked!")
+                launcher.log("System Java button clicked")
+                Task {
+                    print("[DEBUG] Task started, selectedVersion: \(String(describing: launcher.selectedVersion))")
+                    if launcher.selectedVersion != nil {
+                        print("[DEBUG] Downloading version...")
+                        await launcher.downloadVersion(launcher.selectedVersion!)
+                        print("[DEBUG] Launching with System Java...")
+                        await launcher.launchWithSystemJava()
+                        print("[DEBUG] Launch completed")
+                    } else {
+                        print("[DEBUG] No version selected!")
+                        launcher.log("ERROR: No version selected")
+                    }
+                }
+            } label: {
+                HStack {
+                    Image(systemName: "terminal.fill")
+                    Text("System Java")
+                        .font(.subheadline.bold())
+                }
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(
+                    LinearGradient(
+                        colors: launcher.selectedVersion == nil ? [.gray, .gray.opacity(0.8)] : [.orange, .yellow.opacity(0.8)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .cornerRadius(12)
+            }
+            .disabled(launcher.selectedVersion == nil || launcher.isLoading)
+            .padding(.horizontal)
+            #endif
+            
+            // Embedded JVM button (iOS)
+            #if os(iOS)
+            Button {
+                Task {
+                    if launcher.selectedVersion != nil {
+                        await launcher.downloadVersion(launcher.selectedVersion!)
+                        await launcher.launchWithEmbeddedJVM()
+                    }
+                }
+            } label: {
+                HStack {
+                    Image(systemName: "cpu.fill")
+                    Text("Embedded JVM")
+                        .font(.subheadline.bold())
+                }
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(
+                    LinearGradient(
+                        colors: launcher.selectedVersion == nil ? [.gray, .gray.opacity(0.8)] : [.purple, .blue.opacity(0.8)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .cornerRadius(12)
+            }
+            .disabled(launcher.selectedVersion == nil || launcher.isLoading)
+            .padding(.horizontal)
+            #endif
             
             // Progress bar
             if launcher.isLoading {
@@ -419,7 +494,12 @@ struct LauncherView: View {
                 
                 Button {
                     // Copy all logs to clipboard
+                    #if os(iOS)
                     UIPasteboard.general.string = launcher.logs.joined(separator: "\n")
+                    #else
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(launcher.logs.joined(separator: "\n"), forType: .string)
+                    #endif
                 } label: {
                     Image(systemName: "doc.on.doc")
                         .foregroundColor(.green)
@@ -522,7 +602,9 @@ struct LauncherView: View {
                 }
             }
             .navigationTitle("Add Account")
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {

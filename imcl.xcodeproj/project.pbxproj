@@ -29,6 +29,9 @@
 		A50C9F372F2F4CD000854029 /* app_logs.txt in Resources */ = {isa = PBXBuildFile; fileRef = A50C9F302F2F4CD000854029 /* app_logs.txt */; };
 		A50C9F392F2F4EC500854029 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F382F2F4EC500854029 /* GameView.swift */; };
 		A50C9F3B2F2F4FFC00854029 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F3A2F2F4FFC00854029 /* Shaders.metal */; };
+		A50C9F3D2F2F5F7900854029 /* TextureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F3C2F2F5F7900854029 /* TextureManager.swift */; };
+		A50C9F3F2F2F621500854029 /* JVMLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50C9F3E2F2F621500854029 /* JVMLoader.swift */; };
+		A50CA9AF2F2F844100854029 /* jre.zip in Resources */ = {isa = PBXBuildFile; fileRef = A50CA9AE2F2F844100854029 /* jre.zip */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -55,6 +58,9 @@
 		A50C9F332F2F4CD000854029 /* MetalRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalRenderer.swift; sourceTree = "<group>"; };
 		A50C9F382F2F4EC500854029 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		A50C9F3A2F2F4FFC00854029 /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Shaders.metal; sourceTree = "<group>"; };
+		A50C9F3C2F2F5F7900854029 /* TextureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureManager.swift; sourceTree = "<group>"; };
+		A50C9F3E2F2F621500854029 /* JVMLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JVMLoader.swift; sourceTree = "<group>"; };
+		A50CA9AE2F2F844100854029 /* jre.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; path = jre.zip; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -73,6 +79,7 @@
 			children = (
 				A5000002 /* . */,
 				A5000003 /* Products */,
+				A50CA9AE2F2F844100854029 /* jre.zip */,
 			);
 			sourceTree = "<group>";
 		};
@@ -88,6 +95,7 @@
 				A50C9F312F2F4CD000854029 /* AudioBridge.swift */,
 				A50C9F322F2F4CD000854029 /* LWJGLLibrary.swift */,
 				A50C9F332F2F4CD000854029 /* MetalRenderer.swift */,
+				A50C9F3C2F2F5F7900854029 /* TextureManager.swift */,
 				A50C9F382F2F4EC500854029 /* GameView.swift */,
 				A50C9F3A2F2F4FFC00854029 /* Shaders.metal */,
 				A2000004 /* BytecodeInterpreter.swift */,
@@ -99,6 +107,7 @@
 				A200000A /* TypeAliases.swift */,
 				A200000E /* JavaFXLibrary.swift */,
 				A200000F /* MinecraftLauncher.swift */,
+				A50C9F3E2F2F621500854029 /* JVMLoader.swift */,
 				A2000010 /* LauncherView.swift */,
 				A200000D /* Assets.xcassets */,
 			);
@@ -171,6 +180,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A50CA9AF2F2F844100854029 /* jre.zip in Resources */,
 				A100000D /* Assets.xcassets in Resources */,
 				A50C9F372F2F4CD000854029 /* app_logs.txt in Resources */,
 			);
@@ -199,9 +209,11 @@
 				A100000A /* TypeAliases.swift in Sources */,
 				A50C9F392F2F4EC500854029 /* GameView.swift in Sources */,
 				A100000B /* FileManagerViewModel.swift in Sources */,
+				A50C9F3D2F2F5F7900854029 /* TextureManager.swift in Sources */,
 				A100000C /* ConsoleView.swift in Sources */,
 				A100000E /* JavaFXLibrary.swift in Sources */,
 				A100000F /* MinecraftLauncher.swift in Sources */,
+				A50C9F3F2F2F621500854029 /* JVMLoader.swift in Sources */,
 				A1000010 /* LauncherView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -336,6 +348,9 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LQ47244J2J;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = iMCL;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -349,9 +364,78 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/jre/lib",
+					"$(PROJECT_DIR)/jre/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.imcl.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -366,6 +450,9 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LQ47244J2J;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = iMCL;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -379,9 +466,78 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/jre/lib",
+					"$(PROJECT_DIR)/jre/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib/server",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+					"$(PROJECT_DIR)/jre\\ 2/lib",
+				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.imcl.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

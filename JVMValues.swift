@@ -47,6 +47,25 @@ enum JavaValue: Equatable {
         }
     }
     
+    var asFloat: Float? {
+        switch self {
+        case .float(let v): return v
+        case .int(let v): return Float(v)
+        case .double(let v): return Float(v)
+        default: return nil
+        }
+    }
+    
+    var asDouble: Double? {
+        switch self {
+        case .double(let v): return v
+        case .float(let v): return Double(v)
+        case .int(let v): return Double(v)
+        case .long(let v): return Double(v)
+        default: return nil
+        }
+    }
+    
     func add(_ other: JavaValue) -> JavaValue {
         switch (self, other) {
         case (.int(let a), .int(let b)): return .int(a &+ b)

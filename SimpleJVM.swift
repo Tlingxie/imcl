@@ -273,12 +273,10 @@ class SimpleJVM: ObservableObject {
         
         switch signature {
         case "java/lang/Thread.yield":
-             // Yield execution to allow UI updates
              await Task.yield()
-             return nil // void
+             return nil
              
         case "java/lang/Thread.sleep":
-             // sleep(long millis)
              if let millis = args.first?.asLong {
                  try? await Task.sleep(nanoseconds: UInt64(millis) * 1_000_000)
              }
@@ -292,39 +290,162 @@ class SimpleJVM: ObservableObject {
             let nanos = Int64(DispatchTime.now().uptimeNanoseconds)
             return .long(nanos)
              
-        // LWJGL / Graphics
+        // GLFW calls
         case "org/lwjgl/glfw/GLFW.glfwSwapBuffers":
-            // Critical: Yield here to prevent infinite loop from locking UI
-            // Also triggers a "frame" in our mental model
             await Task.yield()
-            // Could also limit FPS here if needed
-            try? await Task.sleep(nanoseconds: 1_000_000) // 1ms sleep to be nice
+            try? await Task.sleep(nanoseconds: 16_000_000) // ~60 FPS
             return nil
             
         case "org/lwjgl/glfw/GLFW.glfwPollEvents":
-            // No-op but yield occasionally?
             await Task.yield()
             return nil
             
+        // OpenGL State
+        case "org/lwjgl/opengl/GL11.glClearColor":
+            if args.count >= 4 {
+                let r = args[0].asFloat ?? 0
+                let g = args[1].asFloat ?? 0
+                let b = args[2].asFloat ?? 0
+                let a = args[3].asFloat ?? 1
+                metalRenderer?.glClearColor(r, g, b, a)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glClear":
+            if let mask = args.first?.int {
+                metalRenderer?.glClear(mask)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glColor4f":
+            if args.count >= 4 {
+                let r = args[0].asFloat ?? 1
+                let g = args[1].asFloat ?? 1
+                let b = args[2].asFloat ?? 1
+                let a = args[3].asFloat ?? 1
+                metalRenderer?.glColor4f(r, g, b, a)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glColor3f":
+            if args.count >= 3 {
+                let r = args[0].asFloat ?? 1
+                let g = args[1].asFloat ?? 1
+                let b = args[2].asFloat ?? 1
+                metalRenderer?.glColor3f(r, g, b)
+            }
+            return nil
+            
+        // Vertex submission
+        case "org/lwjgl/opengl/GL11.glBegin":
+            if let mode = args.first?.int {
+                metalRenderer?.glBegin(mode)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glEnd":
+            metalRenderer?.glEnd()
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glVertex3f":
+            if args.count >= 3 {
+                let x = args[0].asFloat ?? 0
+                let y = args[1].asFloat ?? 0
+                let z = args[2].asFloat ?? 0
+                metalRenderer?.glVertex3f(x, y, z)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glVertex2f":
+            if args.count >= 2 {
+                let x = args[0].asFloat ?? 0
+                let y = args[1].asFloat ?? 0
+                metalRenderer?.glVertex2f(x, y)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glTexCoord2f":
+            if args.count >= 2 {
+                let u = args[0].asFloat ?? 0
+                let v = args[1].asFloat ?? 0
+                metalRenderer?.glTexCoord2f(u, v)
+            }
+            return nil
+            
+        // Texture binding
+        case "org/lwjgl/opengl/GL11.glBindTexture":
+            if args.count >= 2, let target = args[0].int, let texId = args[1].int {
+                metalRenderer?.glBindTexture(target, texId)
+            }
+            return nil
+            
+        // Matrix operations
+        case "org/lwjgl/opengl/GL11.glMatrixMode":
+            if let mode = args.first?.int {
+                metalRenderer?.glMatrixMode(mode)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glLoadIdentity":
+            metalRenderer?.glLoadIdentity()
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glPushMatrix":
+            metalRenderer?.glPushMatrix()
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glPopMatrix":
+            metalRenderer?.glPopMatrix()
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glTranslatef":
+            if args.count >= 3 {
+                metalRenderer?.glTranslatef(args[0].asFloat ?? 0, args[1].asFloat ?? 0, args[2].asFloat ?? 0)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glScalef":
+            if args.count >= 3 {
+                metalRenderer?.glScalef(args[0].asFloat ?? 0, args[1].asFloat ?? 0, args[2].asFloat ?? 0)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glRotatef":
+            if args.count >= 4 {
+                metalRenderer?.glRotatef(args[0].asFloat ?? 0, args[1].asFloat ?? 0, args[2].asFloat ?? 0, args[3].asFloat ?? 0)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glOrtho":
+            if args.count >= 6 {
+                let left = Float(args[0].asDouble ?? 0)
+                let right = Float(args[1].asDouble ?? 1)
+                let bottom = Float(args[2].asDouble ?? 0)
+                let top = Float(args[3].asDouble ?? 1)
+                let near = Float(args[4].asDouble ?? -1)
+                let far = Float(args[5].asDouble ?? 1)
+                metalRenderer?.glOrtho(left, right, bottom, top, near, far)
+            }
+            return nil
+            
+        case "org/lwjgl/opengl/GL11.glViewport":
+            if args.count >= 4 {
+                metalRenderer?.glViewport(args[0].int ?? 0, args[1].int ?? 0, args[2].int ?? 800, args[3].int ?? 600)
+            }
+            return nil
+             
         case "org/lwjgl/opengl/GL11.glTexImage2D":
-             // Handle texture upload
-             // (IIIIIIIILjava/nio/ByteBuffer;)V
-             // Args: target, level, internalformat, width, height, border, format, type, pixels
              if args.count >= 9, 
                 let width = args[3].int, 
                 let height = args[4].int {
-                 
-                 // Extract ByteBuffer reference
                  if let ref = args[8].asObjectRef,
-                    let heapObject = heap?.getObject(ref) {
-                     // In a real implementation, we would extract 'position', 'limit', and the backing array
-                     log("[Native] glTexImage2D called: \(width)x\(height) (Ref: \(ref))")
+                    let _ = heap?.getObject(ref) {
+                     log("[Native] glTexImage2D: \(width)x\(height)")
                  }
              }
              return nil
              
         default:
-            // log("[Native] Unimplemented native method: \(signature)")
             return nil
         }
     }

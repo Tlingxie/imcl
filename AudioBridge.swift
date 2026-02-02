@@ -15,13 +15,16 @@ class AudioBridge {
     private var currentContext: Int = 0
     
     init() {
-        // Setup audio session
+        // Setup audio session (iOS only)
+        #if os(iOS)
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .gameChat)
             try AVAudioSession.sharedInstance().setActive(true)
         } catch {
             print("AudioBridge error: Failed to setup audio session: \(error)")
         }
+        #endif
+        // macOS doesn't need audio session setup
     }
     
     // MARK: - OpenAL Operations
